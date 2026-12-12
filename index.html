@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Rocky English Club</title>
+<style>
+:root{--bg:#101820;--panel:#192630;--panel2:#22323d;--gold:#f2b84b;--cream:#fff8e9;--muted:#a9bac4;--green:#8ed6ad;--line:#344650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#263b47 0,#101820 42%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer} .wrap{max-width:980px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--gold);color:#18232b;display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 6px 24px #0005}
+h1{font-size:clamp(20px,4vw,28px);margin:0}.tag{color:var(--muted);font-size:12px;margin-top:5px}
+.pill{border:1px solid #53636b;color:var(--green);padding:8px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,#263a45,#192630);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:center;overflow:hidden}
+.hero h2{font-size:clamp(25px,5vw,39px);line-height:1.35;margin:0 0 10px}.hero p{color:var(--muted);line-height:1.9;margin:0}.hero strong{color:var(--gold)}
+.gym{min-height:150px;display:grid;place-items:center;font-size:92px;filter:drop-shadow(0 10px 8px #0005)}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:16px;margin-top:18px}
+.panel{background:#192630;border:1px solid var(--line);border-radius:20px;padding:16px}
+.panel h3{margin:0 0 12px;font-size:16px}.lesson-list{display:grid;gap:8px}
+.lesson{background:#22323d;border:1px solid transparent;color:var(--cream);border-radius:13px;padding:11px;text-align:right;display:flex;gap:10px;align-items:center;width:100%}
+.lesson.active{border-color:var(--gold);background:#35414a}.num{width:30px;height:30px;flex:none;border-radius:10px;background:#344650;display:grid;place-items:center;color:var(--gold);font-weight:bold}
+.lesson small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.content-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}.eyebrow{font-size:12px;color:var(--gold);margin-bottom:7px}.content-head h2{margin:0;font-size:22px}.counter{color:var(--muted);font-size:12px;white-space:nowrap}
+.phrases{display:grid;gap:10px}.phrase{border:1px solid var(--line);background:#202f39;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.en{direction:ltr;text-align:left;font-size:19px;font-weight:700;line-height:1.5}.fa{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.7}
+.play{width:43px;height:43px;border:0;border-radius:14px;background:var(--gold);color:#192630;font-size:18px;font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:1px solid #596b75;border-radius:13px;background:#263943;color:var(--cream);padding:11px 14px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#18232b;font-weight:bold}.btn.stop{color:#ffcfbf}
+.settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+input[type=range]{accent-color:var(--gold);width:125px}
+.status{margin-top:12px;color:var(--green);font-size:13px;min-height:20px}
+.note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:14px}
+footer{text-align:center;color:#83959e;font-size:11px;padding:22px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.gym{min-height:75px;font-size:60px}.layout{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr 1fr}.lesson{padding:9px}.content-head h2{font-size:19px}}
+@media(max-width:390px){.lesson-list{grid-template-columns:1fr}.pill{display:none}.en{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">R</div><div><h1>Rocky English Club</h1><div class="tag">گوش بده، تکرار کن، پیشرفت کن!</div></div></div>
+ <div class="pill">🥊 سطح مقدماتی A1</div>
+</header>
+<section class="hero">
+ <div><h2>هر روز یک قدم<br><strong>قوی‌تر در انگلیسی!</strong></h2><p>جمله‌ها را با صدای انگلیسی گوش کن. بعد از هر جمله مکث کن و با صدای بلند تکرار کن. اینجا فقط تمرین شنیدن و Shadowing داریم.</p></div>
+ <div class="gym" aria-label="باشگاه بوکس">🥊</div>
+</section>
+<div class="layout">
+ <aside class="panel"><h3>مسیر قهرمانی</h3><div class="lesson-list" id="lessonList"></div></aside>
+ <main class="panel">
+  <div class="content-head"><div><div class="eyebrow" id="lessonStage">مرحله اول · ورود به باشگاه</div><h2 id="lessonTitle">ملاقات با قهرمان</h2></div><div class="counter" id="counter">۵ جمله</div></div>
+  <div class="phrases" id="phrases"></div>
+  <div class="controls">
+   <button class="btn primary" id="playAll">▶ پخش همه</button>
+   <button class="btn" id="shadow">🥊 شروع Shadowing</button>
+   <button class="btn stop" id="stop">■ توقف</button>
+  </div>
+  <div class="settings">
+   <label for="speed">سرعت صدا</label><input id="speed" type="range" min=".65" max="1.05" step=".05" value=".85"><span id="speedVal">۰٫۸۵×</span>
+   <label for="pause">مکث Shadowing</label><input id="pause" type="range" min="2" max="7" step="1" value="4"><span id="pauseVal">۴ ثانیه</span>
+  </div>
+  <div class="status" id="status" aria-live="polite">یک جمله را انتخاب کن یا پخش همه را بزن.</div>
+  <div class="note">صدای این نسخه از قابلیت گفتار مرورگر یا دستگاه استفاده می‌کند. صدای طبیعی Gemini پس از راه‌اندازی امن سرویس Cloudflare اضافه خواهد شد. دسترس‌پذیری صدای مرد آمریکایی به صداهای نصب‌شده روی دستگاه بستگی دارد.</div>
+ </main>
+</div>
+<footer>Rocky English Club · Learn by listening and shadowing</footer>
+</div>
+<script>
+const lessons=[
+{title:"ملاقات با قهرمان",stage:"مرحله اول · ورود به باشگاه",items:[["Hello, coach!","سلام، مربی!"],["My name is Alex.","اسم من الکس است."],["I am ten years old.","من ده ساله هستم."],["I like boxing.","من بوکس را دوست دارم."],["I am ready!","من آماده‌ام!"]]},
+{title:"به باشگاه خوش آمدی",stage:"مرحله اول · ورود به باشگاه",items:[["Welcome to the gym!","به باشگاه خوش آمدی!"],["Come in, Alex.","بیا داخل، الکس."],["This is your coach.","این مربی توست."],["Are you ready?","آماده‌ای؟"],["Let's begin!","شروع کنیم!"]]},
+{title:"مربی‌ات را بشناس",stage:"مرحله اول · ورود به باشگاه",items:[["Good morning, Coach!","صبح بخیر، مربی!"],["How are you today?","امروز حالت چطور است؟"],["I am fine, thank you.","خوبم، متشکرم."],["You are my coach.","شما مربی من هستید."],["Let's train together.","بیا با هم تمرین کنیم."]]},
+{title:"آماده تمرین شو",stage:"مرحله دوم · تمرین",items:[["Let's warm up.","بیا گرم کنیم."],["Move your arms.","دست‌هایت را حرکت بده."],["Take a deep breath.","یک نفس عمیق بکش."],["I feel ready.","احساس آمادگی می‌کنم."],["Let's start slowly.","بیا آرام شروع کنیم."]]},
+{title:"روز تمرین من",stage:"مرحله دوم · تمرین",items:[["I train every day.","من هر روز تمرین می‌کنم."],["I practice after school.","بعد از مدرسه تمرین می‌کنم."],["I listen to my coach.","به مربی‌ام گوش می‌دهم."],["I try my best.","تمام تلاشم را می‌کنم."],["Practice makes me better.","تمرین من را بهتر می‌کند."]]},
+{title:"قوی و سالم",stage:"مرحله دوم · تمرین",items:[["I drink water.","من آب می‌نوشم."],["I eat healthy food.","غذای سالم می‌خورم."],["I get enough sleep.","به اندازه کافی می‌خوابم."],["My body needs rest.","بدنم به استراحت نیاز دارد."],["Health is important.","سلامتی مهم است."]]},
+{title:"دوست جدید من",stage:"مرحله سوم · دوستان و احساسات",items:[["This is my friend, Sam.","این دوست من، سَم است."],["We train together.","ما با هم تمرین می‌کنیم."],["He is very kind.","او خیلی مهربان است."],["We help each other.","ما به هم کمک می‌کنیم."],["Training is fun!","تمرین سرگرم‌کننده است!"]]},
+{title:"چه احساسی داری؟",stage:"مرحله سوم · دوستان و احساسات",items:[["I feel happy today.","امروز احساس خوشحالی می‌کنم."],["I am a little tired.","کمی خسته‌ام."],["I feel excited.","هیجان‌زده‌ام."],["I need a short break.","به یک استراحت کوتاه نیاز دارم."],["Now I feel better.","حالا حالم بهتر است."]]},
+{title:"هرگز تسلیم نشو",stage:"مرحله سوم · دوستان و احساسات",items:[["I can learn.","من می‌توانم یاد بگیرم."],["Mistakes help me learn.","اشتباه‌ها به یادگیری من کمک می‌کنند."],["I will try again.","دوباره تلاش می‌کنم."],["I believe in myself.","به خودم ایمان دارم."],["I never give up.","من هرگز تسلیم نمی‌شوم."]]},
+{title:"روز بزرگ",stage:"مرحله چهارم · قهرمان کوچک",items:[["Today is a big day.","امروز روز بزرگی است."],["I am excited.","هیجان‌زده‌ام."],["I am calm and ready.","آرام و آماده‌ام."],["I will do my best.","تمام تلاشم را می‌کنم."],["Let's have fun!","بیا لذت ببریم!"]]},
+{title:"به خودت ایمان داشته باش",stage:"مرحله چهارم · قهرمان کوچک",items:[["I am learning every day.","من هر روز یاد می‌گیرم."],["I am getting better.","دارم بهتر می‌شوم."],["I am proud of my work.","به تلاشم افتخار می‌کنم."],["I can do hard things.","می‌توانم کارهای دشوار را انجام بدهم."],["I believe in myself.","به خودم ایمان دارم."]]},
+{title:"قهرمان کوچک",stage:"مرحله چهارم · قهرمان کوچک",items:[["I am a little champion.","من یک قهرمان کوچک هستم."],["I am kind and brave.","مهربان و شجاع هستم."],["I respect my team.","به گروه خود احترام می‌گذارم."],["I learn and grow.","یاد می‌گیرم و پیشرفت می‌کنم."],["This is just the beginning!","این فقط آغاز راه است!"]]}
+];
+let current=0,runToken=0;
+const $=id=>document.getElementById(id);
+function render(){
+ $("lessonList").innerHTML=lessons.map((l,i)=>`<button class="lesson ${i===current?'active':''}" data-i="${i}"><span class="num">${i+1}</span><span>${l.title}<small>${l.stage}</small></span></button>`).join("");
+ document.querySelectorAll(".lesson").forEach(b=>b.addEventListener("click",()=>{stop();current=+b.dataset.i;render();$("status").textContent="درس انتخاب شد. برای گوش دادن آماده‌ای؟"}));
+ const l=lessons[current];$("lessonTitle").textContent=l.title;$("lessonStage").textContent=l.stage;$("counter").textContent=l.items.length+" جمله";
+ $("phrases").innerHTML=l.items.map((p,i)=>`<div class="phrase"><div><div class="en">${p[0]}</div><div class="fa">${p[1]}</div></div><button class="play" aria-label="پخش جمله ${i+1}" data-p="${i}">▶</button></div>`).join("");
+ document.querySelectorAll(".play").forEach(b=>b.addEventListener("click",()=>speak(l.items[+b.dataset.p][0])));
+}
+function chooseVoice(){
+ const vs=speechSynthesis.getVoices();return vs.find(v=>/^en-US/i.test(v.lang)&&/male|david|mark|guy|daniel|alex/i.test(v.name))||vs.find(v=>/^en-US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+function speak(text,rate=+$("speed").value){
+ if(!("speechSynthesis" in window)){$("status").textContent="مرورگر شما پخش گفتار را پشتیبانی نمی‌کند.";return Promise.resolve()}
+ return new Promise(resolve=>{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;const v=chooseVoice();if(v)u.voice=v;u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);$("status").textContent="در حال پخش: "+text;});
+}
+function stop(){runToken++;if("speechSynthesis"in window)speechSynthesis.cancel();$("status").textContent="پخش متوقف شد."}
+async function sequence(shadow){
+ stop();const token=runToken;const items=lessons[current].items;const pause=+$("pause").value*1000;
+ for(let i=0;i<items.length;i++){if(token!==runToken)return;await speak(items[i][0]);if(token!==runToken)return;if(shadow){$("status").textContent="حالا تکرار کن: "+items[i][0];await new Promise(r=>setTimeout(r,pause));}}
+ if(token===runToken)$("status").textContent=shadow?"آفرین! تمرین این درس تمام شد.":"پخش درس تمام شد.";
+}
+$("playAll").addEventListener("click",()=>sequence(false));$("shadow").addEventListener("click",()=>sequence(true));$("stop").addEventListener("click",stop);
+$("speed").addEventListener("input",e=>$("speedVal").textContent=(+e.target.value).toLocaleString("fa-IR")+"×");
+$("pause").addEventListener("input",e=>$("pauseVal").textContent=(+e.target.value).toLocaleString("fa-IR")+" ثانیه");
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+</script>
+</body></html>
